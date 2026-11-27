@@ -12,7 +12,7 @@ import (
 	FU "github.com/fbaube/fileutils"
 	SU "github.com/fbaube/stringutils"
 	CT "github.com/fbaube/ctoken"
-	TL "github.com/fbaube/treelinks"
+//	TL "github.com/fbaube/treelinks"
 	L "github.com/fbaube/mlog"
 )
 
@@ -337,7 +337,7 @@ func(inPath string, inDE fs.DirEntry, inErr error) error { // fs.WalkDirFunc
 		//  Shortcut if child of root
 		// ---------------------------
 		if !S.Contains(pC.FSO.FPs.RelFP, FU.PathSep) {
-			pCntyFS.rootCnty.Nork.Links.AppendAsLastKid(pC.Nork.Links)
+			pCntyFS.rootCnty.Nork.LinksPtr().AppendAsLastKid(pC.Nork.LinksPtr())
 			continue
 		}
 		// --------------------------
@@ -372,12 +372,13 @@ func(inPath string, inDE fs.DirEntry, inErr error) error { // fs.WalkDirFunc
 		// THIS FAILS
         if pPar == nil { panic("pPar nil ") }
         if   pC == nil { panic("pC nil ") }
-        if pPar.Nork.Links == nil { pPar.Nork.Links = new(TL.Treelinks) }
-        if   pC.Nork.Links == nil {   pC.Nork.Links = new(TL.Treelinks) }
-        
+        /* FIXME? 
+        if pPar.Nork.LinksPtr() == nil { pPar.Nork.Links = new(TL.Treelinks) }
+        if   pC.Nork.LinksPtr() == nil {   pC.Nork.Links = new(TL.Treelinks) }
+        */
         fmt.Printf("****>> contentityfs_new L372 pPar<%p> pC<%p> \n",
-                           pPar.Nork.Links, pC.Nork.Links)
-		pPar.Nork.Links.AppendAsLastKid(pC.Nork.Links)
+                           pPar.Nork.LinksPtr(), pC.Nork.LinksPtr())
+		pPar.Nork.LinksPtr().AppendAsLastKid(pC.Nork.LinksPtr())
 	}
 	// TODO Look for entries that do not have a parent assigned !
 	
